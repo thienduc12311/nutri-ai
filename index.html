@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriAI — Smart Meal Planning & Nutrition Intelligence</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --forest: #1a2e1e;
+            --moss: #2d4a32;
+            --sage: #5a7a5c;
+            --fern: #7da67f;
+            --mint: #b8d4b9;
+            --cream: #f7f3ed;
+            --warm: #f0e9dc;
+            --amber: #c8853a;
+            --gold: #e0a84a;
+            --terracotta: #b85c38;
+            --charcoal: #2a2a2a;
+            --text: #3a3a3a;
+            --light-text: #6b7c6d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(247, 243, 237, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(90, 122, 92, 0.15);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--forest);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--amber);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--light-text);
+            letter-spacing: 0.3px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--forest);
+        }
+
+        .nav-cta {
+            background: var(--forest);
+            color: var(--cream) !important;
+            padding: 10px 24px;
+            border-radius: 100px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--moss) !important;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 120px 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -5%;
+            width: 55%;
+            height: 120%;
+            background: radial-gradient(ellipse at center, var(--mint) 0%, rgba(184, 212, 185, 0.3) 50%, transparent 80%);
+            border-radius: 60% 40% 40% 60%;
+            z-index: 0;
+        }
+
+        .hero-left {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--warm);
+            border: 1px solid rgba(200, 133, 58, 0.3);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--amber);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .hero-badge::before {
+            content: '✦';
+            font-size: 10px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(52px, 6vw, 88px);
+            font-weight: 300;
+            line-height: 1.0;
+            color: var(--forest);
+            letter-spacing: -2px;
+            margin-bottom: 28px;
+            animation: fadeUp 0.6s ease 0.1s both;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+        .hero-sub {
+            font-size: 17px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--light-text);
+            max-width: 500px;
+            margin-bottom: 48px;
+            animation: fadeUp 0.6s ease 0.2s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            animation: fadeUp 0.6s ease 0.3s both;
+        }
+
+        .btn-primary {
+            background: var(--forest);
+            color: var(--cream);
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(26, 46, 30, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--amber);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(200, 133, 58, 0.4);
+        }
+
+        .btn-ghost {
+            color: var(--forest);
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.2s;
+        }
+
+        .btn-ghost:hover {
+            gap: 14px;
+        }
+
+        .btn-ghost::after {
+            content: '→';
+        }
+
+        .hero-right {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: flex-end;
+            animation: fadeUp 0.6s ease 0.2s both;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(26, 46, 30, 0.12);
+            width: 380px;
+            position: relative;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(184, 212, 185, 0.5), rgba(200, 133, 58, 0.2));
+            z-index: -1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--fern), var(--moss));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--forest);
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+
+        .card-goal {
+            background: var(--warm);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-goal-label {
+            font-size: 11px;
+            color: var(--light-text);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+        }
+
+        .card-goal-val {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--forest);
+        }
+
+        .meal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .meal-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(90, 122, 92, 0.15);
+            transition: background 0.2s;
+        }
+
+        .meal-item:hover {
+            background: var(--warm);
+        }
+
+        .meal-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .meal-cals {
+            font-size: 12px;
+            color: var(--amber);
+            font-weight: 600;
+            background: rgba(200, 133, 58, 0.1);
+            padding: 3px 10px;
+            border-radius: 100px;
+        }
+
+        .macro-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .macro-pill {
+            flex: 1;
+            text-align: center;
+            background: var(--forest);
+            color: var(--cream);
+            padding: 8px 4px;
+            border-radius: 8px;
+            font-size: 11px;
+        }
+
+        .macro-pill span {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--mint);
+        }
+
+        /* ─── STATS ─── */
+        .stats-bar {
+            background: var(--forest);
+            padding: 32px 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ─── SECTION BASE ─── */
+        section {
+            padding: 100px 60px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--amber);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 300;
+            color: var(--forest);
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .section-body {
+            font-size: 16px;
+            color: var(--light-text);
+            line-height: 1.8;
+            max-width: 540px;
+        }
+
+        /* ─── HOW IT WORKS ─── */
+        .how {
+            background: var(--warm);
+        }
+
+        .how-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(90, 122, 92, 0.15);
+            position: relative;
+            cursor: default;
+            transition: background 0.2s;
+        }
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+        .step-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 300;
+            color: rgba(26, 46, 30, 0.15);
+            line-height: 1;
+            min-width: 50px;
+            transition: color 0.3s;
+        }
+
+        .step:hover .step-num {
+            color: var(--amber);
+        }
+
+        .step-content {}
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: var(--light-text);
+            line-height: 1.7;
+        }
+
+        .how-visual {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 16px 50px rgba(26, 46, 30, 0.1);
+        }
+
+        .how-visual-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .how-visual-title::before {
+            content: '🤖';
+        }
+
+        .ai-prompt {
+            background: var(--forest);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: var(--mint);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        .ai-prompt strong {
+            color: var(--gold);
+        }
+
+        .param-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .param-tag {
+            background: var(--warm);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+        }
+
+        .param-key {
+            color: var(--light-text);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .param-val {
+            color: var(--forest);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .output-meals {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .out-meal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: rgba(90, 122, 92, 0.08);
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .out-meal-name {
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .out-chips {
+            display: flex;
+            gap: 6px;
+        }
+
+        .chip {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 100px;
+        }
+
+        .chip-c {
+            background: rgba(200, 133, 58, 0.15);
+            color: var(--amber);
+        }
+
+        .chip-p {
+            background: rgba(90, 122, 92, 0.15);
+            color: var(--sage);
+        }
+
+        /* ─── FEATURES ─── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 36px 32px;
+            border: 1px solid rgba(90, 122, 92, 0.1);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(26, 46, 30, 0.1);
+            border-color: transparent;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--warm);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: var(--light-text);
+            line-height: 1.7;
+        }
+
+        /* ─── API / DATA ─── */
+        .apis {
+            background: var(--forest);
+            color: var(--cream);
+        }
+
+        .apis .section-title {
+            color: var(--cream);
+        }
+
+        .apis .section-label {
+            color: var(--gold);
+        }
+
+        .apis .section-body {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .api-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 56px;
+        }
+
+        .api-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 28px 24px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .api-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .api-logo {
+            font-size: 28px;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .api-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .api-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .api-tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            display: inline-block;
+        }
+
+        .api-tag-free {
+            background: rgba(184, 212, 185, 0.2);
+            color: var(--mint);
+        }
+
+        .api-tag-paid {
+            background: rgba(200, 133, 58, 0.2);
+            color: var(--gold);
+        }
+
+        /* ─── MODEL EXPLANATION ─── */
+        .model-section {
+            background: var(--warm);
+        }
+
+        .model-flow {
+            margin-top: 60px;
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 16px 50px rgba(26, 46, 30, 0.08);
+        }
+
+        .flow-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--forest);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .flow-steps {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            position: relative;
+        }
+
+        .flow-step {
+            flex: 1;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -14px;
+            top: 28px;
+            font-size: 24px;
+            color: var(--fern);
+            z-index: 2;
+        }
+
+        .flow-bubble {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--forest);
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin: 0 auto 16px;
+            position: relative;
+        }
+
+        .flow-step-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 8px;
+        }
+
+        .flow-step-desc {
+            font-size: 12px;
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        .model-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(90, 122, 92, 0.15);
+        }
+
+        .model-detail-block {}
+
+        .mdb-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mdb-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mdb-list li {
+            font-size: 13px;
+            color: var(--light-text);
+            padding-left: 18px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .mdb-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--sage);
+            font-size: 11px;
+            top: 1px;
+        }
+
+        /* ─── PRICING ─── */
+        .pricing {
+            text-align: center;
+        }
+
+        .pricing .section-title {
+            text-align: center;
+        }
+
+        .pricing .section-body {
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 60px;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 24px;
+            padding: 44px 36px;
+            border: 1px solid rgba(90, 122, 92, 0.12);
+            text-align: left;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .price-card.featured {
+            background: var(--forest);
+            border-color: transparent;
+            transform: scale(1.04);
+            box-shadow: 0 24px 60px rgba(26, 46, 30, 0.25);
+        }
+
+        .price-card:not(.featured):hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(26, 46, 30, 0.1);
+        }
+
+        .price-badge {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: var(--gold);
+            color: var(--forest);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-name {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--light-text);
+            margin-bottom: 8px;
+        }
+
+        .price-card.featured .plan-name {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .plan-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 54px;
+            font-weight: 600;
+            color: var(--forest);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .price-card.featured .plan-price {
+            color: var(--cream);
+        }
+
+        .plan-price sup {
+            font-size: 24px;
+            vertical-align: top;
+            margin-top: 14px;
+            display: inline-block;
+        }
+
+        .plan-price sub {
+            font-size: 16px;
+            color: var(--light-text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .price-card.featured .plan-price sub {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .plan-tagline {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .price-card.featured .plan-tagline {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .plan-features {
+            list-style: none;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+
+        .plan-features li {
+            font-size: 14px;
+            color: var(--text);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+        }
+
+        .price-card.featured .plan-features li {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: var(--sage);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .price-card.featured .plan-features li::before {
+            color: var(--gold);
+        }
+
+        .plan-features li.no::before {
+            content: '✕';
+            color: rgba(0, 0, 0, 0.2);
+        }
+
+        .price-card.featured .plan-features li.no::before {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .plan-cta {
+            display: block;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid var(--forest);
+            color: var(--forest);
+        }
+
+        .price-card.featured .plan-cta {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--forest);
+        }
+
+        .plan-cta:hover {
+            background: var(--forest);
+            color: white;
+        }
+
+        .price-card.featured .plan-cta:hover {
+            background: white;
+            border-color: white;
+        }
+
+        /* ─── TESTIMONIALS ─── */
+        .testimonials {
+            background: var(--cream);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 56px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid rgba(90, 122, 92, 0.1);
+        }
+
+        .test-stars {
+            color: var(--gold);
+            font-size: 16px;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .test-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--forest);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .test-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .test-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--fern), var(--amber));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .test-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .test-role {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+
+        /* ─── CTA SECTION ─── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--forest), var(--moss));
+            text-align: center;
+            padding: 120px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(184, 212, 185, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -10%;
+            width: 50%;
+            height: 150%;
+            background: radial-gradient(ellipse, rgba(200, 133, 58, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-section .section-title {
+            color: var(--cream);
+            font-size: clamp(40px, 5vw, 72px);
+        }
+
+        .cta-section .section-label {
+            color: var(--gold);
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            margin: 20px auto 48px;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .cta-section .btn-primary {
+            background: var(--gold);
+            color: var(--forest);
+            font-size: 16px;
+            padding: 18px 48px;
+        }
+
+        .cta-section .btn-primary:hover {
+            background: white;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--charcoal);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .footer-brand .logo {
+            font-size: 24px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 260px;
+        }
+
+        footer h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 16px;
+        }
+
+        footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer ul a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer ul a:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-bottom {
+            background: var(--charcoal);
+            padding: 20px 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">Nutri<span>AI</span></div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#apis">Data Sources</a></li>
+            <li><a href="#pricing" class="nav-cta">Start Free</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-badge">AI-Powered Nutrition Intelligence</div>
+            <h1>Eat smarter,<br>live <em>better</em><br>every day.</h1>
+            <p class="hero-sub">NutriAI crafts personalized meal plans built around your health goals, budget,
+                allergies, and lifestyle — powered by advanced AI and real dietitian expertise.</p>
+            <div class="hero-actions">
+                <a href="#pricing" class="btn-primary">Start for Free</a>
+                <a href="#how" class="btn-ghost">See how it works</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-card">
+                <div class="card-header">
+                    <div class="card-avatar">🥗</div>
+                    <div>
+                        <div class="card-title">Your Daily Plan</div>
+                        <div class="card-subtitle">AI-Generated · 1,850 kcal target</div>
+                    </div>
+                </div>
+                <div class="card-goal">
+                    <div class="card-goal-label">Active Goal</div>
+                    <div class="card-goal-val">🎯 Lose 12 lbs · Gluten-Free · $80/week budget</div>
+                </div>
+                <div class="meal-list">
+                    <div class="meal-item"><span class="meal-name">🌅 Greek Yogurt Parfait</span><span
+                            class="meal-cals">320 kcal</span></div>
+                    <div class="meal-item"><span class="meal-name">☀️ Quinoa Power Bowl</span><span
+                            class="meal-cals">490 kcal</span></div>
+                    <div class="meal-item"><span class="meal-name">🌙 Salmon & Roasted Veg</span><span
+                            class="meal-cals">580 kcal</span></div>
+                    <div class="meal-item"><span class="meal-name">🍎 Snacks × 2</span><span class="meal-cals">210
+                            kcal</span></div>
+                </div>
+                <div class="macro-row">
+                    <div class="macro-pill"><span>42g</span>Fat</div>
+                    <div class="macro-pill"><span>148g</span>Protein</div>
+                    <div class="macro-pill"><span>196g</span>Carbs</div>
+                    <div class="macro-pill"><span>28g</span>Fiber</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-num">500K+</div>
+            <div class="stat-label">Meal Plans Generated</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">User Satisfaction</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <div class="stat-num">850K+</div>
+            <div class="stat-label">Foods in Database</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <div class="stat-num">47</div>
+            <div class="stat-label">Dietary Restrictions Handled</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <div class="stat-num">12</div>
+            <div class="stat-label">Certified PT Dietitians</div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="features-grid" id="features" style="padding-top:100px; padding-bottom:50px;">
+    </section>
+    <section style="padding: 0 60px 100px;">
+        <div class="reveal">
+            <div class="section-label">Core Features</div>
+            <h2 class="section-title">Intelligence meets<br>real nutrition science</h2>
+        </div>
+        <div class="features-grid reveal" style="margin-top:48px;">
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <div class="feature-title">AI Meal Intelligence</div>
+                <p class="feature-desc">Our model analyzes 800K+ recipes and nutrition data to build plans optimized for
+                    your specific metabolic needs, not generic templates.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Goal-Specific Planning</div>
+                <p class="feature-desc">Weight loss, muscle gain, diabetes management, heart health — the AI adjusts
+                    macros, portions, and food choices to your target outcome.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚫</div>
+                <div class="feature-title">Allergy & Restriction Safe</div>
+                <p class="feature-desc">Handles 47+ dietary restrictions including Celiac, nut allergies, vegan, halal,
+                    kosher, and rare intolerances. Zero compromise on safety.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <div class="feature-title">Budget-Aware Planning</div>
+                <p class="feature-desc">Set your weekly grocery budget and the AI optimizes for nutrition density per
+                    dollar. Includes real-time pricing from local stores.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">Progress Tracking</div>
+                <p class="feature-desc">Log meals, track macros, monitor weight trends, and see how your nutrition
+                    choices map to your health markers over time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👩‍⚕️</div>
+                <div class="feature-title">Human Expert Access</div>
+                <p class="feature-desc">Premium members get live 1:1 sessions with certified PT dietitians to review
+                    your plan, blood work, and long-term strategy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+        <div class="reveal">
+            <div class="section-label">The Process</div>
+            <h2 class="section-title">From profile to plate<br>in minutes</h2>
+            <p class="section-body">Our multi-step AI pipeline combines nutritional science, constraint solving, and
+                personalized preferences to generate your optimal meal plan.</p>
+        </div>
+        <div class="how-grid">
+            <div class="steps reveal">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <div class="step-title">Health Profile Intake</div>
+                        <p class="step-desc">You provide age, weight, height, activity level, medical conditions, food
+                            allergies, cuisine preferences, and weekly grocery budget.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <div class="step-title">AI Constraint Solving</div>
+                        <p class="step-desc">The model calculates your TDEE, applies macro targets for your goal, then
+                            filters the recipe database to only compatible options.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <div class="step-title">Meal Plan Generation</div>
+                        <p class="step-desc">A 7-day meal plan is assembled with breakfast, lunch, dinner, and snacks —
+                            ensuring variety, nutrition balance, and budget compliance.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">04</div>
+                    <div class="step-content">
+                        <div class="step-title">Expert Review (Pro+)</div>
+                        <p class="step-desc">Certified dietitians review AI output, make adjustments based on your lab
+                            values and lifestyle, and hold a 2-hour monthly consultation.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="how-visual reveal">
+                <div class="how-visual-title">AI Prompt Context Example</div>
+                <div class="ai-prompt">
+                    <strong>System:</strong> Generate a 7-day meal plan for a user with the following
+                    constraints:<br><br>
+                    <strong>Goal:</strong> Weight loss (500 kcal deficit/day) · <strong>TDEE:</strong> 2,200 kcal<br>
+                    <strong>Restrictions:</strong> Gluten-free, no shellfish<br>
+                    <strong>Budget:</strong> $85/week · <strong>Cuisine:</strong> Mediterranean, Asian
+                </div>
+                <div class="param-grid">
+                    <div class="param-tag">
+                        <div class="param-key">Protein Target</div>
+                        <div class="param-val">145–160g/day</div>
+                    </div>
+                    <div class="param-tag">
+                        <div class="param-key">Calorie Target</div>
+                        <div class="param-val">1,700 kcal/day</div>
+                    </div>
+                    <div class="param-tag">
+                        <div class="param-key">Carb Limit</div>
+                        <div class="param-val">185g (complex)</div>
+                    </div>
+                    <div class="param-tag">
+                        <div class="param-key">Fiber Goal</div>
+                        <div class="param-val">≥ 25g/day</div>
+                    </div>
+                </div>
+                <div style="font-size:12px; color:var(--light-text); margin-bottom:10px; font-weight:600;">→ Generated
+                    Monday Plan</div>
+                <div class="output-meals">
+                    <div class="out-meal"><span class="out-meal-name">🌅 Overnight Oats (GF) + Berries</span>
+                        <div class="out-chips"><span class="chip chip-c">310 cal</span><span class="chip chip-p">18g
+                                P</span></div>
+                    </div>
+                    <div class="out-meal"><span class="out-meal-name">☀️ Grilled Chicken Rice Bowl</span>
+                        <div class="out-chips"><span class="chip chip-c">520 cal</span><span class="chip chip-p">46g
+                                P</span></div>
+                    </div>
+                    <div class="out-meal"><span class="out-meal-name">🌙 Baked Salmon + Quinoa</span>
+                        <div class="out-chips"><span class="chip chip-c">580 cal</span><span class="chip chip-p">52g
+                                P</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA SOURCES / APIs -->
+    <section class="apis" id="apis">
+        <div class="reveal">
+            <div class="section-label">Data Infrastructure</div>
+            <h2 class="section-title">Built on trusted<br>nutrition data</h2>
+            <p class="section-body">NutriAI integrates with the world's most comprehensive nutrition databases and APIs
+                to ensure scientific accuracy in every plan.</p>
+        </div>
+        <div class="api-cards reveal">
+            <div class="api-card">
+                <span class="api-logo">🏛️</span>
+                <div class="api-name">USDA FoodData Central</div>
+                <p class="api-desc">900,000+ food items with complete nutrient profiles. The gold standard for nutrition
+                    data, maintained by the U.S. Department of Agriculture.</p>
+                <span class="api-tag api-tag-free">Free · REST API</span>
+            </div>
+            <div class="api-card">
+                <span class="api-logo">🥄</span>
+                <div class="api-name">Edamam Nutrition API</div>
+                <p class="api-desc">Recipe analysis, food database, and meal planning API with diet labels. Covers
+                    Paleo, Keto, Vegan, Low-FODMAP and 30+ diet types.</p>
+                <span class="api-tag api-tag-paid">Freemium · $99/mo</span>
+            </div>
+            <div class="api-card">
+                <span class="api-logo">🍽️</span>
+                <div class="api-name">Spoonacular API</div>
+                <p class="api-desc">5,000+ recipes with full nutrition breakdowns, ingredient parsing, meal planning,
+                    and grocery list generation endpoints.</p>
+                <span class="api-tag api-tag-paid">$29/mo Starter</span>
+            </div>
+            <div class="api-card">
+                <span class="api-logo">🌍</span>
+                <div class="api-name">Open Food Facts</div>
+                <p class="api-desc">Community-driven database of 3M+ packaged food products with barcodes, ingredients,
+                    Nutri-Score grades, and allergen data.</p>
+                <span class="api-tag api-tag-free">Free · Open Source</span>
+            </div>
+            <div class="api-card">
+                <span class="api-logo">💊</span>
+                <div class="api-name">Nutritionix API</div>
+                <p class="api-desc">Restaurant & branded food database covering 1M+ items. Natural language food
+                    logging: "2 slices of Domino's pepperoni pizza."</p>
+                <span class="api-tag api-tag-paid">$99/mo Pro</span>
+            </div>
+            <div class="api-card">
+                <span class="api-logo">📦</span>
+                <div class="api-name">Kroger / Instacart API</div>
+                <p class="api-desc">Real-time grocery pricing data to optimize meal plans within your budget. Enables
+                    direct-to-cart grocery list generation.</p>
+                <span class="api-tag api-tag-free">Free Partnership</span>
+            </div>
+            <div class="api-card">
+                <span class="api-logo">🤖</span>
+                <div class="api-name">Claude / GPT-4 LLM</div>
+                <p class="api-desc">Large language model layer for natural conversation, meal substitutions, explaining
+                    nutrition science, and plan personalization at scale.</p>
+                <span class="api-tag api-tag-paid">Pay-per-token</span>
+            </div>
+            <div class="api-card">
+                <span class="api-logo">📊</span>
+                <div class="api-name">WHO Nutrient Database</div>
+                <p class="api-desc">Recommended Daily Allowances, micronutrient guidelines, and clinical thresholds for
+                    vitamins, minerals, and macronutrients globally.</p>
+                <span class="api-tag api-tag-free">Free · Public Data</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODEL EXPLANATION -->
+    <section class="model-section" id="model">
+        <div class="reveal">
+            <div class="section-label">Under The Hood</div>
+            <h2 class="section-title">How the AI generates<br>your meal plan</h2>
+        </div>
+        <div class="model-flow reveal">
+            <div class="flow-title">The 6-Stage Meal Generation Pipeline</div>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="flow-bubble">👤</div>
+                    <div class="flow-step-title">User Profiling</div>
+                    <p class="flow-step-desc">Age, sex, weight, height, activity level, health goals, allergies, budget
+                    </p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-bubble">🧮</div>
+                    <div class="flow-step-title">TDEE Calculation</div>
+                    <p class="flow-step-desc">Mifflin-St Jeor formula + Harris-Benedict BMR + activity multiplier</p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-bubble">🎯</div>
+                    <div class="flow-step-title">Macro Targeting</div>
+                    <p class="flow-step-desc">Protein 30%, Carbs 45%, Fat 25% (adjusted per goal: keto, muscle, etc.)
+                    </p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-bubble">🔍</div>
+                    <div class="flow-step-title">Recipe Filtering</div>
+                    <p class="flow-step-desc">Vector search on 800K+ recipes filtered by restrictions + budget
+                        constraints</p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-bubble">🤖</div>
+                    <div class="flow-step-title">LLM Assembly</div>
+                    <p class="flow-step-desc">LLM selects, sequences, and balances meals for 7 days with variety scoring
+                    </p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-bubble">✅</div>
+                    <div class="flow-step-title">Validation</div>
+                    <p class="flow-step-desc">Nutrient gap check, allergen double-check, budget verify, expert flag</p>
+                </div>
+            </div>
+            <div class="model-details">
+                <div class="model-detail-block">
+                    <div class="mdb-title">🧬 Nutritional Algorithms</div>
+                    <ul class="mdb-list">
+                        <li>Mifflin-St Jeor BMR calculation for accurate calorie targets</li>
+                        <li>Macro ratio optimization based on peer-reviewed dietary guidelines</li>
+                        <li>Micronutrient gap analysis (Vitamin D, Iron, B12, Calcium, etc.)</li>
+                        <li>Glycemic load scoring for blood sugar management</li>
+                        <li>Inflammatory index scoring for anti-inflammatory plans</li>
+                        <li>NOVA food processing classification for whole-food scoring</li>
+                    </ul>
+                </div>
+                <div class="model-detail-block">
+                    <div class="mdb-title">🤖 AI & ML Components</div>
+                    <ul class="mdb-list">
+                        <li>LLM (Claude/GPT-4) for natural language plan generation and Q&A</li>
+                        <li>Vector embeddings for recipe similarity and preference matching</li>
+                        <li>Collaborative filtering: "users like you also enjoyed..."</li>
+                        <li>Constraint satisfaction solver for budget + macro optimization</li>
+                        <li>Fine-tuned nutrition classifier for allergy cross-contamination</li>
+                        <li>Reinforcement learning from user feedback and ratings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="pricing">
+        <div class="reveal">
+            <div class="section-label">Simple Pricing</div>
+            <h2 class="section-title">Start free, upgrade<br>when you're ready</h2>
+            <p class="section-body">No hidden fees. Cancel anytime. Every tier includes access to our core nutrition AI.
+            </p>
+        </div>
+        <div class="pricing-grid reveal">
+            <!-- Free -->
+            <div class="price-card">
+                <div class="plan-name">Starter</div>
+                <div class="plan-price"><sup>$</sup>0<sub>/month</sub></div>
+                <p class="plan-tagline">Explore NutriAI with a solid diet foundation — no credit card needed.</p>
+                <ul class="plan-features">
+                    <li>7-day AI meal plan (monthly refresh)</li>
+                    <li>Standard macro tracking</li>
+                    <li>Basic allergy filtering (top 8 allergens)</li>
+                    <li>500-calorie meal suggestions</li>
+                    <li>Access to recipe library (2,000 recipes)</li>
+                    <li class="no">Custom goal targeting</li>
+                    <li class="no">Budget optimization</li>
+                    <li class="no">Progress analytics</li>
+                    <li class="no">Expert consultation</li>
+                </ul>
+                <a href="#" class="plan-cta">Get Started Free</a>
+            </div>
+
+            <!-- Pro -->
+            <div class="price-card featured">
+                <div class="price-badge">Most Popular</div>
+                <div class="plan-name">Pro</div>
+                <div class="plan-price"><sup>$</sup>19<span style="font-size:28px">.99</span><sub>/month</sub></div>
+                <p class="plan-tagline">Full AI personalization — custom goals, unlimited plans, deep analytics.</p>
+                <ul class="plan-features">
+                    <li>Unlimited AI-generated meal plans</li>
+                    <li>Custom goal targeting (weight, muscle, medical)</li>
+                    <li>Full allergy + dietary restriction support (47+)</li>
+                    <li>Weekly grocery budget optimization</li>
+                    <li>Daily macro & micronutrient tracking</li>
+                    <li>Progress analytics & trend charts</li>
+                    <li>Access to full recipe library (800K+ recipes)</li>
+                    <li>Grocery list generation + store pricing</li>
+                    <li class="no">1:1 PT Dietitian consultation</li>
+                </ul>
+                <a href="#" class="plan-cta">Start Pro — $19.99/mo</a>
+            </div>
+
+            <!-- Elite -->
+            <div class="price-card">
+                <div class="plan-name">Elite</div>
+                <div class="plan-price"><sup>$</sup>29<span style="font-size:28px">.99</span><sub>/month</sub></div>
+                <p class="plan-tagline">Everything in Pro + 2 hours/month with a certified PT dietitian expert.</p>
+                <ul class="plan-features">
+                    <li>Everything in Pro, unlimited</li>
+                    <li>2 hours/month with certified PT Dietitian</li>
+                    <li>Blood work & lab value integration</li>
+                    <li>Expert-reviewed & adjusted meal plans</li>
+                    <li>Priority support (24h response)</li>
+                    <li>Long-term health roadmap planning</li>
+                    <li>Supplement recommendations</li>
+                    <li>Family plan support (up to 4 profiles)</li>
+                    <li>Monthly check-in video consultation</li>
+                </ul>
+                <a href="#" class="plan-cta">Start Elite — $29.99/mo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="reveal" style="text-align:center">
+            <div class="section-label">Real Results</div>
+            <h2 class="section-title">What our members say</h2>
+        </div>
+        <div class="test-grid reveal">
+            <div class="test-card">
+                <div class="test-stars">★★★★★</div>
+                <p class="test-quote">"I lost 18 pounds in 3 months without feeling like I was on a 'diet'. NutriAI just
+                    made healthy eating feel normal."</p>
+                <div class="test-author">
+                    <div class="test-avatar">👩</div>
+                    <div>
+                        <div class="test-name">Sarah M.</div>
+                        <div class="test-role">Pro Member · Weight Loss</div>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card">
+                <div class="test-stars">★★★★★</div>
+                <p class="test-quote">"As a Type 2 diabetic, finding meal plans that actually work with my numbers was
+                    impossible until NutriAI. My A1C dropped from 7.8 to 6.2."</p>
+                <div class="test-author">
+                    <div class="test-avatar">👨</div>
+                    <div>
+                        <div class="test-name">David K.</div>
+                        <div class="test-role">Elite Member · Diabetes Management</div>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card">
+                <div class="test-stars">★★★★★</div>
+                <p class="test-quote">"The dietitian sessions are incredible. Having a real expert verify my AI plan and
+                    explain the 'why' made all the difference."</p>
+                <div class="test-author">
+                    <div class="test-avatar">👩</div>
+                    <div>
+                        <div class="test-name">Lisa T.</div>
+                        <div class="test-role">Elite Member · Muscle Building</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="section-label" style="position:relative;z-index:2">Start Your Journey</div>
+        <h2 class="section-title" style="position:relative;z-index:2">Your healthiest year<br>starts <em>today</em></h2>
+        <p style="position:relative;z-index:2">Join 50,000+ members eating smarter with AI-powered nutrition planning
+            tailored to their unique biology.</p>
+        <a href="#pricing" class="btn-primary" style="position:relative;z-index:2">Create Your Free Plan →</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">
+            <span class="logo">Nutri<span>AI</span></span>
+            <p>Smart meal planning powered by artificial intelligence and human nutrition expertise. Eat better, feel
+                better, live longer.</p>
+        </div>
+        <div>
+            <h4>Product</h4>
+            <ul>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">API Access</a></li>
+                <li><a href="#">Integrations</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="#">Nutrition Blog</a></li>
+                <li><a href="#">Recipe Library</a></li>
+                <li><a href="#">Meal Planner Guide</a></li>
+                <li><a href="#">Help Center</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Our Dietitians</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+    <div class="footer-bottom">
+        <span>© 2025 NutriAI Inc. All rights reserved.</span>
+        <span>Built with ❤️ and nutritional science</span>
+    </div>
+
+    <script>
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        reveals.forEach(r => observer.observe(r));
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 60) nav.style.boxShadow = '0 4px 24px rgba(26,46,30,0.1)';
+            else nav.style.boxShadow = 'none';
+        });
+    </script>
+</body>
+
+</html>
