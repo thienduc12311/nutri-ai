@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+const { useEffect, useState } = React;
 
 const COLORS = {
     forest: "#1a2e1e", moss: "#2d4a32", sage: "#5a7a5c", fern: "#7da67f",
@@ -330,7 +330,7 @@ function MealPlanView({ plan, profile, tdee, goal }) {
 
 // ─── MAIN APP ───
 
-export default function NutriAI() {
+function NutriAI() {
     const [step, setStep] = useState(0); // 0=profile 1=goal 2=loading 3=plan
     const [profile, setProfile] = useState({ age: 28, sex: "female", weight: 68, height: 165, activity: "moderate", budget: 80, goal: "lose", restrictions: [] });
     const [plan, setPlan] = useState(null);
@@ -399,3 +399,4 @@ export default function NutriAI() {
         </div>
     );
 }
+ReactDOM.createRoot(document.getElementById("root")).render(<NutriAI />);
