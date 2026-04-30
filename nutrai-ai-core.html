@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriAI — AI Core System</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1a2e1e;--moss:#2d4a32;--sage:#5a7a5c;--mint:#b8d4b9;--cream:#f7f3ed;--warm:#f0e9dc;--amber:#c8853a;--gold:#e0a84a;--charcoal:#2a2a2a;--lt:#6b7c6d;--purple:#534AB7;--pbg:#EEEDFE;--pt:#3C3489;--teal:#1D9E75;--tbg:#E1F5EE;--tt:#085041;--ora:#BA7517;--obg:#FAEEDA;--ot:#633806;--grn:#3B6D11;--gbg:#EAF3DE;--gt:#27500A;--blu:#185FA5;--bbg:#E6F1FB;--bt:#0C447C;--cor:#993C1D;--cbg:#FAECE7;--cot:#712B13}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal)}
+.bar{background:var(--forest);padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.bar-logo{font-size:20px;color:white;font-weight:400}.bar-logo b{color:var(--gold);font-weight:400}
+.bar-tag{font-size:11px;color:var(--mint);background:rgba(184,212,185,.15);padding:3px 10px;border-radius:100px}
+.tabs{display:flex;border-bottom:1px solid rgba(0,0,0,.08);background:white;padding:0 32px}
+.tab{padding:14px 20px;font-size:13px;font-weight:500;color:var(--lt);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.tab.on{color:var(--forest);border-bottom-color:var(--forest)}
+.sec{display:none;padding:32px;max-width:1100px;margin:0 auto}.sec.on{display:block}
+/* arch */
+.orch-box{background:var(--pbg);border:1px solid rgba(83,74,183,.3);border-radius:14px;padding:18px 24px;text-align:center;width:260px;margin:0 auto;cursor:pointer;transition:all .2s}
+.orch-box:hover{transform:translateY(-2px)}
+.orch-title{font-size:15px;font-weight:600;color:var(--pt);margin-bottom:4px}
+.orch-sub{font-size:12px;color:var(--purple);opacity:.7}
+.orch-tools{font-size:11px;font-weight:600;color:var(--pt);background:rgba(83,74,183,.12);padding:3px 10px;border-radius:100px;display:inline-block;margin-top:8px}
+.vline{width:2px;height:24px;margin:0 auto}
+.hline{height:2px;margin:0 40px}
+.hcon{display:flex;justify-content:space-around;padding:0 10%}
+.ags{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:0}
+.ag{border-radius:12px;padding:16px 14px;border:1px solid;text-align:center;cursor:pointer;transition:all .2s;user-select:none}
+.ag:hover{transform:translateY(-3px)}
+.ag-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.ag-sub{font-size:11px;opacity:.7;line-height:1.4}
+.ag-badge{font-size:11px;font-weight:600;padding:2px 10px;border-radius:100px;display:inline-block;margin-top:8px}
+.ag-p{background:var(--tbg);border-color:rgba(29,158,117,.3)}.ag-p .ag-title{color:var(--tt)}.ag-p .ag-badge{background:rgba(29,158,117,.15);color:var(--tt)}
+.ag-pl{background:var(--obg);border-color:rgba(186,117,23,.3)}.ag-pl .ag-title{color:var(--ot)}.ag-pl .ag-badge{background:rgba(186,117,23,.15);color:var(--ot)}
+.ag-n{background:var(--gbg);border-color:rgba(59,109,17,.3)}.ag-n .ag-title{color:var(--gt)}.ag-n .ag-badge{background:rgba(59,109,17,.15);color:var(--gt)}
+.ag-b{background:var(--bbg);border-color:rgba(24,95,165,.3)}.ag-b .ag-title{color:var(--bt)}.ag-b .ag-badge{background:rgba(24,95,165,.15);color:var(--bt)}
+.ag-e{background:var(--cbg);border-color:rgba(153,60,29,.3)}.ag-e .ag-title{color:var(--cot)}.ag-e .ag-badge{background:rgba(153,60,29,.15);color:var(--cot)}
+/* tool panel */
+.tpanel{margin-top:22px;background:white;border-radius:14px;border:1px solid rgba(0,0,0,.07);display:none;overflow:hidden}
+.tp-head{padding:14px 20px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:10px}
+.tp-dot{width:10px;height:10px;border-radius:50%}
+.tp-title{font-size:14px;font-weight:600;color:var(--forest)}
+.tp-desc{font-size:13px;color:var(--lt);line-height:1.6;padding:12px 20px 16px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.tc{padding:14px 20px;border-top:1px solid rgba(0,0,0,.05)}
+.tc:nth-child(odd){border-right:1px solid rgba(0,0,0,.05)}
+.tc-fn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--forest);margin-bottom:4px}
+.tc-desc{font-size:12px;color:var(--lt);line-height:1.4;margin-bottom:8px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ib{background:var(--cream);border-radius:7px;padding:7px 9px}
+.il{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--lt);margin-bottom:3px;font-weight:600}
+.iv{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--charcoal);line-height:1.5;white-space:pre-wrap}
+/* trace */
+.tq{background:white;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:14px 20px;font-size:14px;color:var(--forest);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.tq::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sage);flex-shrink:0}
+.flow{display:flex;border-radius:10px;border:1px solid rgba(0,0,0,.07);background:white;overflow:hidden;margin-bottom:20px}
+.fn{flex:1;padding:10px 6px;text-align:center;font-size:11px;font-weight:500;color:var(--lt);border-right:1px solid rgba(0,0,0,.06);transition:all .3s}
+.fn:last-child{border-right:none}
+.fn.done{color:var(--forest);background:var(--warm)}
+.fn.act{background:var(--forest);color:white;font-weight:600}
+.fn-ic{font-size:14px;margin-bottom:2px;display:block}
+.scard{background:white;border-radius:14px;border:1px solid rgba(0,0,0,.07);padding:22px;margin-bottom:14px}
+.sbadge{display:inline-block;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;margin-bottom:12px}
+.stitle{font-size:16px;font-weight:600;color:var(--forest);margin-bottom:5px}
+.sdesc{font-size:13px;color:var(--lt);line-height:1.6;margin-bottom:14px}
+.cblock{background:var(--cream);border-radius:9px;padding:12px 14px;margin-bottom:8px}
+.cfn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--forest);margin-bottom:6px}
+.ptag{font-size:10px;background:rgba(26,46,30,.08);color:var(--forest);padding:2px 7px;border-radius:100px;margin-left:6px}
+.cio{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cib{background:white;border:1px solid rgba(0,0,0,.06);border-radius:7px;padding:8px 10px}
+.cl{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--lt);margin-bottom:4px;font-weight:600}
+.cv{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--charcoal);line-height:1.5;white-space:pre}
+.snav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.sbtn{padding:9px 22px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;border:1px solid}
+.sbtn-p{background:white;border-color:rgba(0,0,0,.15);color:var(--charcoal)}.sbtn-p:hover{background:var(--warm)}
+.sbtn-n{background:var(--forest);border-color:transparent;color:white}.sbtn-n:hover{background:var(--moss)}
+.sbtn:disabled{opacity:.3;cursor:default}
+.sctr{font-size:13px;color:var(--lt)}
+/* memory */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mcard{background:white;border-radius:13px;border:1px solid rgba(0,0,0,.07);padding:18px}
+.mc-title{font-size:14px;font-weight:600;color:var(--forest);margin-bottom:3px;display:flex;align-items:center;justify-content:space-between}
+.mc-sub{font-size:12px;color:var(--lt);margin-bottom:12px;line-height:1.5}
+.mi{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--cream);border-radius:7px;margin-bottom:5px;font-size:12px}
+.mk{color:var(--forest);font-weight:500}.mv{color:var(--lt);font-family:'JetBrains Mono',monospace;font-size:10px}
+.mbadge{font-size:10px;padding:2px 8px;border-radius:100px;font-weight:600}
+.mb-t{background:rgba(186,117,23,.15);color:var(--ot)}.mb-p{background:rgba(59,109,17,.15);color:var(--gt)}
+.mc-store{font-size:11px;color:var(--lt);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-logo">Nutri<b>AI</b> — AI Core System</div>
+  <div class="bar-tag">Multi-Agent Architecture · v2.1</div>
+      <a href="index.html" class="back-link">← Back to site</a>
+
+</div>
+<div class="tabs">
+  <div class="tab on" onclick="st('arch',this)">Agent topology</div>
+  <div class="tab" onclick="st('trace',this)">Execution trace</div>
+  <div class="tab" onclick="st('mem',this)">Memory system</div>
+</div>
+
+<!-- TAB 1: AGENT TOPOLOGY -->
+<div class="sec on" id="t-arch">
+  <p style="text-align:center;font-size:13px;color:var(--lt);margin-bottom:22px">Click any agent or the orchestrator to explore its tools and input/output signatures</p>
+  <div class="orch-box" onclick="sa('orchestrator')">
+    <div class="orch-title">LangGraph orchestrator</div>
+    <div class="orch-sub">Intent classification · Agent DAG planning · Result assembly</div>
+    <div class="orch-tools">Claude 3.5 Sonnet · LangGraph · Tool registry</div>
+  </div>
+  <div class="hcon" style="margin:8px 0 0"><div class="vline" style="background:rgba(29,158,117,.3)"></div><div class="vline" style="background:rgba(186,117,23,.3)"></div><div class="vline" style="background:rgba(59,109,17,.3)"></div><div class="vline" style="background:rgba(24,95,165,.3)"></div><div class="vline" style="background:rgba(153,60,29,.3)"></div></div>
+  <div class="hline" style="background:rgba(0,0,0,.1)"></div>
+  <div style="text-align:center;font-size:10px;color:var(--lt);letter-spacing:.6px;margin:3px 0">DISPATCH BUS</div>
+  <div class="hline" style="background:rgba(0,0,0,.1)"></div>
+  <div class="hcon" style="margin:0 0 8px"><div class="vline" style="background:rgba(29,158,117,.3)"></div><div class="vline" style="background:rgba(186,117,23,.3)"></div><div class="vline" style="background:rgba(59,109,17,.3)"></div><div class="vline" style="background:rgba(24,95,165,.3)"></div><div class="vline" style="background:rgba(153,60,29,.3)"></div></div>
+  <div class="ags">
+    <div class="ag ag-p" onclick="sa('profile')"><div class="ag-title">Profile agent</div><div class="ag-sub">Health profiling · TDEE · Restriction parsing</div><div class="ag-badge">4 tools</div></div>
+    <div class="ag ag-pl" onclick="sa('planner')"><div class="ag-title">Meal planner</div><div class="ag-sub">Recipe search · ILP solver · Variety scoring</div><div class="ag-badge">4 tools</div></div>
+    <div class="ag ag-n" onclick="sa('nutrition')"><div class="ag-title">Nutrition agent</div><div class="ag-sub">Glycemic load · NOVA class · Micro-gaps</div><div class="ag-badge">4 tools</div></div>
+    <div class="ag ag-b" onclick="sa('budget')"><div class="ag-title">Budget agent</div><div class="ag-sub">Live prices · Auto-swap · Seasonal produce</div><div class="ag-badge">4 tools</div></div>
+    <div class="ag ag-e" onclick="sa('escalation')"><div class="ag-title">Escalation agent</div><div class="ag-sub">Risk detection · Contradiction check · PT booking</div><div class="ag-badge">4 tools</div></div>
+  </div>
+  <div class="tpanel" id="tpanel">
+    <div class="tp-head"><div class="tp-dot" id="tp-dot"></div><div class="tp-title" id="tp-title"></div></div>
+    <div class="tp-desc" id="tp-desc"></div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</div>
+
+<!-- TAB 2: TRACE -->
+<div class="sec" id="t-trace">
+  <div class="tq">"Build me a gluten-free keto meal plan for the week — $80 budget, goal lose 15lbs. 28F, 75kg, 170cm, moderately active."</div>
+  <div class="flow" id="flow">
+    <div class="fn" data-i="0"><span class="fn-ic">⚙</span>Orchestrator</div>
+    <div class="fn" data-i="1"><span class="fn-ic">👤</span>Profile</div>
+    <div class="fn" data-i="2"><span class="fn-ic">📋</span>Planner</div>
+    <div class="fn" data-i="3"><span class="fn-ic">🔬</span>Nutrition</div>
+    <div class="fn" data-i="4"><span class="fn-ic">💰</span>Budget</div>
+    <div class="fn" data-i="5"><span class="fn-ic">✅</span>Deliver</div>
+  </div>
+  <div id="scard"></div>
+  <div class="snav">
+    <button class="sbtn sbtn-p" id="pb" onclick="cs(-1)" disabled>← Previous</button>
+    <span class="sctr" id="sc">Step 1 of 7</span>
+    <button class="sbtn sbtn-n" id="nb" onclick="cs(1)">Next →</button>
+  </div>
+</div>
+
+<!-- TAB 3: MEMORY -->
+<div class="sec" id="t-mem">
+  <p style="font-size:13px;color:var(--lt);margin-bottom:22px;line-height:1.7">NutriAI uses a four-tier memory architecture. Each tier has a different lifespan and scope. The orchestrator reads all four tiers at the start of every request to build the full agent context window.</p>
+  <div class="mgrid">
+    <div class="mcard" style="border-top:3px solid var(--ora)">
+      <div class="mc-title">Working memory <span class="mbadge mb-t">TTL: session</span></div>
+      <div class="mc-sub">In-context conversation buffer — the last 20 turns of the current session. Cleared on logout.</div>
+      <div class="mi"><span class="mk">current_query</span><span class="mv">"gluten-free keto..."</span></div>
+      <div class="mi"><span class="mk">active_plan_draft</span><span class="mv">[7 days, in progress]</span></div>
+      <div class="mi"><span class="mk">last_agent_called</span><span class="mv">"nutrition_agent"</span></div>
+      <div class="mi"><span class="mk">tool_call_log</span><span class="mv">[8 calls this session]</span></div>
+      <div class="mc-store">Store: LangGraph MemorySaver · Scope: single session</div>
+    </div>
+    <div class="mcard" style="border-top:3px solid var(--teal)">
+      <div class="mc-title">Short-term memory <span class="mbadge mb-t">TTL: 30 days</span></div>
+      <div class="mc-sub">Recent plans, meal ratings, and swap history. Powers the personalization flywheel.</div>
+      <div class="mi"><span class="mk">recent_plans</span><span class="mv">last 4 weeks</span></div>
+      <div class="mi"><span class="mk">meal_ratings</span><span class="mv">142 ratings stored</span></div>
+      <div class="mi"><span class="mk">swapped_items</span><span class="mv">["tofu×3","cilantro×6"]</span></div>
+      <div class="mi"><span class="mk">avg_adherence</span><span class="mv">0.84 (week 4)</span></div>
+      <div class="mc-store">Store: Redis · Key: user:{id}:st: · Eviction: LRU</div>
+    </div>
+    <div class="mcard" style="border-top:3px solid var(--purple)">
+      <div class="mc-title">Preference vectors <span class="mbadge mb-p">Permanent</span></div>
+      <div class="mc-sub">1536-dim embeddings of user taste profile. Updated weekly via collaborative filtering.</div>
+      <div class="mi"><span class="mk">preference_vector</span><span class="mv">1536-dim float32</span></div>
+      <div class="mi"><span class="mk">cuisine_weights</span><span class="mv">{med:0.82, asian:0.71}</span></div>
+      <div class="mi"><span class="mk">dislikes</span><span class="mv">["tofu","cilantro"]</span></div>
+      <div class="mi"><span class="mk">similar_users</span><span class="mv">847 neighbours</span></div>
+      <div class="mc-store">Store: Pinecone · Index: user-preferences-v2</div>
+    </div>
+    <div class="mcard" style="border-top:3px solid var(--forest)">
+      <div class="mc-title">Structured profile <span class="mbadge mb-p">Permanent</span></div>
+      <div class="mc-sub">Ground-truth health profile and all historical plan records. Authoritative source for TDEE and restrictions.</div>
+      <div class="mi"><span class="mk">health_profile</span><span class="mv">28F · 75kg · 170cm</span></div>
+      <div class="mi"><span class="mk">conditions</span><span class="mv">[] none flagged</span></div>
+      <div class="mi"><span class="mk">restrictions</span><span class="mv">["gluten-free","keto"]</span></div>
+      <div class="mi"><span class="mk">plan_history</span><span class="mv">14 plans, 98 days</span></div>
+      <div class="mc-store">Store: PostgreSQL · Table: user_profiles</div>
+    </div>
+  </div>
+  <div style="margin-top:20px;background:white;border-radius:13px;border:1px solid rgba(0,0,0,.07);padding:18px">
+    <div style="font-size:14px;font-weight:600;color:var(--forest);margin-bottom:12px">How the orchestrator builds context at request time</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div style="background:var(--cream);border-radius:8px;padding:12px">
+        <div style="font-size:11px;color:var(--lt);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">1. Read all 4 tiers</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--charcoal);line-height:1.7">ctx = merge(<br>&nbsp;&nbsp;working_mem,<br>&nbsp;&nbsp;short_term,<br>&nbsp;&nbsp;pref_vectors,<br>&nbsp;&nbsp;profile<br>)</div>
+      </div>
+      <div style="background:var(--cream);border-radius:8px;padding:12px">
+        <div style="font-size:11px;color:var(--lt);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">2. Build system prompt</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--charcoal);line-height:1.7">prompt = render(<br>&nbsp;&nbsp;user=ctx,<br>&nbsp;&nbsp;tools=registry,<br>&nbsp;&nbsp;history=working<br>)</div>
+      </div>
+      <div style="background:var(--cream);border-radius:8px;padding:12px">
+        <div style="font-size:11px;color:var(--lt);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">3. Execute agent graph</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--charcoal);line-height:1.7">dag = planner(<br>&nbsp;&nbsp;intent,ctx<br>)<br>results = run(dag)<br>→ assemble(results)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function st(id,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('t-'+id).classList.add('on');el.classList.add('on')}
+
+const AD={
+  orchestrator:{c:'#534AB7',title:'LangGraph orchestrator',desc:'The central LLM brain. Receives every user request, classifies intent, builds an execution DAG (which agents to call and in what order), dispatches tasks in parallel where safe, and assembles the final response. Runs on Claude 3.5 Sonnet.',tools:[
+    {fn:'classify_intent(text,user_id)',d:'Determines intent type and the minimal set of agents needed. Outputs an execution plan.',i:'text:"Build me a gluten-free keto plan\n$80 budget, lose 15lbs..."',o:'intent:"meal_plan_generate"\nagents:[profile,planner,\n  nutrition,budget]\nconfidence:0.99'},
+    {fn:'plan_dag(intent,context)',d:'Builds the directed acyclic graph of agent calls — parallel where results are independent.',i:'intent:{type:"meal_plan"}\nprofile_complete:false',o:'dag: profile → planner\n     planner → [nutrition,\n       budget] (parallel)\n     merge → respond'},
+    {fn:'assemble_response(results)',d:'Merges all agent outputs into a single coherent user-facing response object.',i:'plan:[7 days]\nnutrition_report:{...}\ngrocery:[34 items]',o:'response:{plan,grocery,\n  report}\nlatency_total:4.2s\nstatus:COMPLETE'},
+    {fn:'update_memory(turn)',d:'Appends the current turn to all relevant memory tiers for multi-turn coherence.',i:'turn:{role:"assistant"\ncontent:"Here is your plan"}',o:'working_mem:updated\nshort_term:+1 plan\nstatus:OK'},
+  ]},
+  profile:{c:'#1D9E75',title:'Profile agent',desc:'First called on every new session. Builds the complete health profile using clinical formulas, and extracts all dietary restrictions from unstructured natural language input. Its outputs set the calorie and macro targets for every downstream agent.',tools:[
+    {fn:'tdee_calculator(weight,height,age,sex,activity)',d:'Mifflin-St Jeor BMR × activity factor. The metabolic foundation of every plan.',i:'weight:75, height:170\nage:28, sex:"f"\nactivity:"moderate"',o:'bmr:1497\ntdee:2020\ntarget:1520 kcal\n(−500 deficit)'},
+    {fn:'goal_classifier(text)',d:'Maps free-text goal descriptions to a structured target — deficit size, timeline, dietary strategy.',i:'text:"lose 15lbs by summer"',o:'type:"weight_loss"\ndeficit:−500 kcal/day\ntimeline:105 days\nstrategy:"caloric_deficit"'},
+    {fn:'allergy_parser(text)',d:'NLP extraction of allergens and food intolerances. Produces the exclusion list for the constraint solver.',i:'text:"no gluten, hate shellfish\nand Im lactose intolerant"',o:'tags:["gluten-free","dairy-free"]\nallergens:["shellfish"]\nconfidence:0.97'},
+    {fn:'bmi_risk_score(weight_kg,height_cm)',d:'BMI + WHO cardiovascular risk tier. Flags for medical escalation if thresholds are exceeded.',i:'weight_kg:75\nheight_cm:170',o:'bmi:26.0\ncategory:"overweight"\ncv_risk:"low"\nescalate:false'},
+  ]},
+  planner:{c:'#BA7517',title:'Meal planner agent',desc:'Core plan generation agent. Queries the Pinecone recipe vector index with the full constraint profile, then runs an Integer Linear Programming solver to build the optimal 7-day plan satisfying all budget, macro, allergen, and variety constraints simultaneously.',tools:[
+    {fn:'recipe_search(tags,kcal_max,exclude)',d:'Pinecone ANN search over 850K recipes. Pre-filters by diet tags, then ranks by embedding similarity to user preference vector.',i:'tags:["gluten-free","keto"]\nkcal_max:1520\nexclude:["shellfish"]',o:'count:847 matches\ntop:"Salmon bowl 94%"\n    "Egg scramble 91%"\n    "Zucchini pasta 89%"'},
+    {fn:'constraint_solver(recipes,budget,macros)',d:'ILP optimizer — maximises nutrition density per dollar while satisfying all budget, macro, allergen, and variety constraints.',i:'recipes:847, budget:$80\ndays:7\nmacros:{p:140,c:50,f:90}\nvariety_min:0.80',o:'plan:[7 days × 4 meals]\ncost:$71.40\nmacro_fit:0.97\nstatus:OPTIMAL'},
+    {fn:'variety_scorer(plan)',d:'Penalises plans where the same protein or ingredient repeats more than twice per week.',i:'plan:[7 days]',o:'score:0.87\nrepeated:["chicken×3"]\naction:"warn" (>0.75 ✓)\nthreshold:0.75'},
+    {fn:'grocery_list_gen(plan)',d:'Aggregates and deduplicates all ingredients across the 7-day plan into a single ordered shopping list.',i:'plan:[7 days × 4 meals]',o:'items:34 total\nproteins:6 unique\nstaples:8\nprep_est:4h/wk'},
+  ]},
+  nutrition:{c:'#3B6D11',title:'Nutrition agent',desc:'Validates every generated plan through four clinical nutrition frameworks before delivery. Automatically amends the plan with targeted food swaps when medium-severity deficiencies are detected — no human needed for routine corrections.',tools:[
+    {fn:'glycemic_load_calc(meals)',d:'Daily GL from the full carbohydrate profile of each meal. GL ≤ 100/day is low-risk. Blocks plans > 120 for diabetic profiles.',i:'meals:[28 items across 7d]\ncarbs:{simple:18g,complex:32g}',o:'gl_per_day:41\nrating:"low"\nthreshold:100\nstatus:PASS ✓'},
+    {fn:'nova_classifier(ingredients)',d:'NOVA food processing class (1=whole, 4=ultra-processed) per ingredient. Grade A requires avg ≤ 2.0.',i:'ingredients:[34 items]',o:'avg_nova:1.6\nultra_pct:8%\ngrade:"A"\nstatus:PASS ✓'},
+    {fn:'micro_gap_detector(plan,rda)',d:'Compares micronutrients in the plan against WHO/RDA targets. Auto-amends for medium-severity deficiencies.',i:'plan:[7 days]\nrda:{vitD:600IU,iron:18mg\n    b12:2.4mcg}',o:'gaps:["Vitamin D"]\nseverity:"medium"\nfix:+almond milk\n    days 2 & 5 ✓'},
+    {fn:'inflammatory_index(foods,portions)',d:'Dietary Inflammatory Index (DII). Negative = anti-inflammatory eating pattern. Target: DII < 0.',i:'foods:[34 items]\nportions:[grams...]',o:'dii:−1.8\nanti_inflam:true\ntop:["salmon","spinach"\n    "olive oil"]'},
+  ]},
+  budget:{c:'#185FA5',title:'Budget agent',desc:'Grounds every meal plan in live grocery prices. Auto-swaps expensive ingredients for macro-equivalent cheaper alternatives whenever the budget ceiling is exceeded, without degrading the nutritional profile.',tools:[
+    {fn:'grocery_price_api(items,zip)',d:'Live ingredient prices from Kroger and Instacart APIs, keyed by zip code. Data refreshes every 15 minutes.',i:'items:[34 ingredients]\nzip:"90210"',o:'total:$71.40\nwithin_budget:true ✓\nmost_exp:salmon $8.99\ndata_age:"3m ago"'},
+    {fn:'ingredient_swapper(item,gap,macros)',d:'Finds a macro-equivalent cheaper substitute using cosine similarity in nutrition-space. Preserves macros within ±5g.',i:'item:"salmon"\nbudget_gap:$6.50\ntarget:{p:50g,f:20g}',o:'swap:"tilapia"\nsaving:$2.80\ndelta:"±2g protein"\nflavour_sim:0.81'},
+    {fn:'cost_per_nutrient(items,target)',d:'Ranks all ingredients by the target nutrient per dollar — maximises nutrition value under budget.',i:'items:[34]\ntarget:"protein"',o:'rank[0]:"lentils"\n  $0.18/10g protein\nrank[1]:"eggs"\n  $0.22/10g'},
+    {fn:'seasonal_checker(items,month,loc)',d:'Cross-references items against USDA seasonal produce data to flag low-cost seasonal swap opportunities.',i:'items:[34], month:6\nlocation:"FL"',o:'in_season:\n  ["zucchini","tomato"]\nest_saving:$6.20\nswaps_avail:2'},
+  ]},
+  escalation:{c:'#993C1D',title:'Escalation agent',desc:'Safety net for the entire system. Monitors every plan for 12 high-risk medical and behavioural flags before delivery. Routes edge cases to a certified PT dietitian. All events are written to a HIPAA-compliant immutable audit log.',tools:[
+    {fn:'risk_classifier(profile,goals,conditions)',d:'Multi-label classifier detecting 12 high-risk flags: eating disorders, extreme deficits, drug–diet interactions, CKD stages 3+.',i:'conditions:["T2D"]\ngoals:{deficit:−800}\nmeds:["metformin"]',o:'risk:"high"\nflag:"aggressive_deficit"\naction:"escalate"\nconf:0.96'},
+    {fn:'contradiction_detector(goals,conditions)',d:'Checks for dangerous goal–condition conflicts using a curated KB of 200+ drug–diet and disease–diet interaction rules.',i:'goals:["high-protein"]\nconditions:["CKD-3"]',o:'conflict:true\nreason:"excess protein\n  + kidney disease"\nblock:true'},
+    {fn:'pt_scheduler(user_id,urgency,pref)',d:'Books the next available certified PT dietitian session via calendar API, prioritised by urgency score.',i:'user_id:"u_4821"\nurgency:"high"\npref:"weekday AM"',o:'booked:true\nRD:"Dr. Sarah Chen"\nslot:"Thu 9:00 AM"\ncalendar_invite:sent'},
+    {fn:'safety_audit_log(user_id,flag,ctx)',d:'Writes every escalation event to an immutable HIPAA-compliant audit trail and fires a Slack alert to the clinical team.',i:'user_id:"u_4821"\nflag:"aggressive_deficit"\nctx:{plan,goals}',o:'logged:true\nticket:"SAFE-4821"\nalert:true\nHIPAA:✓'},
+  ]}
+};
+
+function sa(id){
+  const d=AD[id];
+  document.getElementById('tp-dot').style.background=d.c;
+  document.getElementById('tp-title').textContent=d.title;
+  document.getElementById('tp-desc').innerHTML=`<span style="font-size:11px;padding:2px 9px;border-radius:100px;background:${d.c}18;color:${d.c};font-weight:600;margin-right:8px">Agent role</span>${d.desc}`;
+  document.getElementById('tgrid').innerHTML=d.tools.map(t=>`<div class="tc"><div class="tc-fn">${t.fn}</div><div class="tc-desc">${t.d}</div><div class="io"><div class="ib"><div class="il">Input</div><div class="iv">${t.i}</div></div><div class="ib"><div class="il">Returns</div><div class="iv">${t.o}</div></div></div></div>`).join('');
+  const p=document.getElementById('tpanel');p.style.display='block';p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Trace stepper
+const STEPS=[
+  {fa:0,ag:'Orchestrator',ac:'#534AB7',title:'Step 1 — Intent classification',
+   desc:'User message arrives. The orchestrator calls its intent classifier to determine which agents are needed and in what execution order.',
+   calls:[{fn:'classify_intent(text,user_id)',p:false,i:'"Build me a gluten-free keto plan\nfor the week — $80 budget, lose\n15lbs. 28F, 75kg, 170cm."',o:'intent:"meal_plan_generate"\nagents:[profile,planner,\n  nutrition,budget]\nconfidence:0.99\nexec:sequential→parallel'}]},
+  {fa:1,ag:'Profile agent',ac:'#1D9E75',title:'Step 2 — Parallel profile build (3 tools)',
+   desc:'Three tools fire in parallel: allergy parser, goal classifier, and TDEE calculator. All complete in ~400ms combined.',
+   calls:[
+     {fn:'allergy_parser(text)',p:true,i:'"gluten-free keto"',o:'tags:["gluten-free","keto"]\nallergens:[]'},
+     {fn:'goal_classifier(text)',p:true,i:'"lose 15lbs"',o:'type:"weight_loss"\ndeficit:−500 kcal/day'},
+     {fn:'tdee_calculator(...)',p:true,i:'75kg,170cm,28,"f","mod"',o:'bmr:1497  tdee:2020\ntarget:1520 kcal'},
+   ]},
+  {fa:2,ag:'Meal planner',ac:'#BA7517',title:'Step 3 — Recipe vector search',
+   desc:'The planner queries Pinecone with the combined diet-tag filter and user preference vector. Returns 847 ranked candidate recipes.',
+   calls:[{fn:'recipe_search(tags,kcal_max,exclude)',p:false,i:'tags:["gluten-free","keto"]\nkcal_max:1520, exclude:[]',o:'count:847\ntop:"Salmon bowl 94%"\n    "Egg scramble 91%"\n    "Zucchini pasta 89%"'}]},
+  {fa:2,ag:'Meal planner',ac:'#BA7517',title:'Step 4 — ILP constraint solver',
+   desc:'The Integer Linear Program solves across 847 recipes to find the globally optimal 7-day plan. Status OPTIMAL reached in 1.1 seconds.',
+   calls:[{fn:'constraint_solver(recipes,budget,macros)',p:false,i:'recipes:847, budget:$80\ndays:7, variety_min:0.80\nmacros:{p:140,c:50,f:90}',o:'plan:[7 days × 4 meals]\ncost:$71.40\nmacro_fit:0.97\nstatus:OPTIMAL (1.1s)'}]},
+  {fa:3,ag:'Nutrition agent',ac:'#3B6D11',title:'Step 5 — Clinical quality checks (2 tools)',
+   desc:'Glycemic load passes at GL=41. The micro-gap detector flags a Vitamin D deficiency — the plan is automatically amended with fortified almond milk before proceeding.',
+   calls:[
+     {fn:'glycemic_load_calc(plan)',p:true,i:'plan:[7 days]',o:'gl_per_day:41\nrating:"low"\nPASS ✓'},
+     {fn:'micro_gap_detector(plan,rda)',p:true,i:'rda:{vitD:600IU}',o:'gap:["Vitamin D"]\nseverity:"medium"\nPLAN AMENDED ✓'},
+   ]},
+  {fa:4,ag:'Budget agent',ac:'#185FA5',title:'Step 6 — Live grocery price check',
+   desc:'Fetches real-time prices for all 34 ingredients. Total is $71.40 — inside the $80 ceiling. No swaps needed. Data is 3 minutes old.',
+   calls:[{fn:'grocery_price_api(items,zip)',p:false,i:'items:[34 ingredients]\nzip:"90210"',o:'total:$71.40\nwithin_budget:true ✓\nmost_exp:salmon $8.99\nno_swaps_needed:true'}]},
+  {fa:5,ag:'Orchestrator',ac:'#534AB7',title:'Step 7 — Final assembly + delivery',
+   desc:'All agents complete. The orchestrator merges the plan (with Vitamin D amendment), nutrition report, and grocery list. Response delivered in 4.2s total.',
+   calls:[{fn:'assemble_response(plan,nutrition,grocery)',p:false,i:'plan:[7d, amended]\nnutrition:{gl:41,dii:−1.8}\ngrocery:[34, $71.40]',o:'status:COMPLETE ✓\nlatency_total:4.2s\nplan_ready:true\ngrocery_pdf:generated'}]},
+];
+
+let cur=0;
+function rs(){
+  const s=STEPS[cur];
+  document.querySelectorAll('.fn').forEach((n,i)=>{n.classList.remove('act','done');if(i<s.fa)n.classList.add('done');if(i===s.fa)n.classList.add('act');});
+  document.getElementById('scard').innerHTML=`<div class="scard"><div class="sbadge" style="background:${s.ac}18;color:${s.ac}">${s.ag}</div><div class="stitle">${s.title}</div><div class="sdesc">${s.desc}</div>${s.calls.map(c=>`<div class="cblock"><div class="cfn">${c.fn}${c.p?'<span class="ptag">parallel</span>':''}</div><div class="cio"><div class="cib"><div class="cl">Input</div><div class="cv">${c.i}</div></div><div class="cib"><div class="cl">Returns</div><div class="cv">${c.o}</div></div></div></div>`).join('')}</div>`;
+  document.getElementById('sc').textContent=`Step ${cur+1} of ${STEPS.length}`;
+  document.getElementById('pb').disabled=cur===0;
+  document.getElementById('nb').disabled=cur===STEPS.length-1;
+  document.getElementById('nb').textContent=cur===STEPS.length-1?'Done ✓':'Next →';
+}
+function cs(d){cur=Math.max(0,Math.min(STEPS.length-1,cur+d));rs();}
+rs();
+</script>
+</body>
+</html>
